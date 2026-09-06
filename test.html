@@ -1,0 +1,881 @@
+QAUIPSIZ
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QAUIPSIZ — Тестирование</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            emailjs.init({
+                publicKey: "IixEY6I-DoIyxQoI8"
+            });
+        });
+    </script>
+
+<style>
+/* ДИЗАЙН ТОЛЬКО ДЛЯ СТРАНИЦЫ TEST.HTML */
+.test-page{background:#e8f5e9!important;margin:0!important;padding:0!important;color:#203a43!important;font-family:Arial,sans-serif!important;min-height:100vh}
+.test-page .container{width:92%!important;max-width:1200px!important;margin:30px auto!important}
+.test-page .logo{font-size:38px!important;font-weight:800!important;color:#176b3a!important;margin-bottom:20px!important}
+.test-page .test-header{display:flex!important;justify-content:space-between!important;align-items:flex-end!important;gap:25px!important;margin-bottom:25px!important}
+.test-page .test-header h1{margin:0 0 8px!important;color:#203a43!important}
+.test-page .worker-info{margin:0!important;color:#52615b!important}
+.test-page .progress-box{width:280px!important;padding:15px 18px!important;background:#fff!important;border-radius:14px!important;box-shadow:0 7px 22px rgba(0,0,0,.08)!important}
+.test-page .progress-box span{display:block!important;margin-bottom:8px!important;font-weight:700!important}
+.test-page .progress-line{height:8px!important;background:#e1ebe4!important;border-radius:20px!important;overflow:hidden!important}
+.test-page #progressBar{height:100%!important;background:#176b3a!important;border-radius:20px!important;transition:.3s!important}
+.test-page .test-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 300px!important;gap:22px!important;align-items:start!important}
+.test-page .test-content{min-width:0!important}
+.test-page .question-label{display:inline-block!important;padding:7px 13px!important;margin-bottom:10px!important;background:#176b3a!important;color:#fff!important;border-radius:20px!important;font-size:12px!important;font-weight:800!important;letter-spacing:1px!important}
+.test-page .question-card{display:flex!important;gap:22px!important;min-height:390px!important;padding:30px!important;background:#fff!important;border-radius:20px!important;box-shadow:0 12px 35px rgba(0,0,0,.1)!important;box-sizing:border-box!important}
+.test-page .question-number-big{flex:0 0 58px!important;width:58px!important;height:58px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#176b3a!important;color:#fff!important;border-radius:15px!important;font-size:24px!important;font-weight:800!important}
+.test-page .question-wrapper{flex:1!important;min-width:0!important}
+.test-page #question{margin:5px 0 28px!important;color:#203a43!important;font-size:23px!important;line-height:1.45!important;font-weight:700!important}
+.test-page #answers{display:flex!important;flex-direction:column!important;gap:11px!important}
+.test-page .answer-button{width:100%!important;display:flex!important;align-items:center!important;gap:13px!important;padding:13px 16px!important;background:#f7faf8!important;border:2px solid #e0e9e3!important;border-radius:12px!important;color:#203a43!important;text-align:left!important;font-size:16px!important;cursor:pointer!important;transition:.2s!important;box-sizing:border-box!important}
+.test-page .answer-button:hover{border-color:#176b3a!important;background:#fff!important;transform:translateX(3px)!important}
+.test-page .answer-button.selected{border-color:#176b3a!important;background:#e7f4eb!important}
+.test-page .answer-letter{width:36px!important;height:36px!important;flex:0 0 36px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#e4eee8!important;color:#176b3a!important;border-radius:9px!important;font-weight:800!important}
+.test-page .answer-button.selected .answer-letter{background:#176b3a!important;color:#fff!important}
+.test-page .answer-text{flex:1!important}
+.test-page .answer-check{color:#176b3a!important;font-size:19px!important;font-weight:800!important}
+.test-page .navigation{display:flex!important;gap:12px!important;margin-top:17px!important}
+.test-page .navigation button{padding:12px 20px!important;border:0!important;border-radius:11px!important;background:#2c5364!important;color:#fff!important;font-size:15px!important;font-weight:700!important;cursor:pointer!important}
+.test-page #nextButton,.test-page #finishButton{background:#176b3a!important}
+.test-page #nextButton,.test-page #finishButton{margin-left:auto!important}
+.test-page .question-panel{position:sticky!important;top:20px!important;padding:22px!important;background:#fff!important;border-radius:19px!important;box-shadow:0 12px 35px rgba(0,0,0,.1)!important}
+.test-page .panel-title{font-size:22px!important;font-weight:800!important;color:#203a43!important}
+.test-page .panel-subtitle{margin-top:4px!important;color:#78847f!important;font-size:14px!important}
+.test-page .legend{display:flex!important;gap:13px!important;margin:18px 0!important;padding-bottom:15px!important;border-bottom:1px solid #e4eae6!important}
+.test-page .legend-item{display:flex!important;align-items:center!important;gap:6px!important;font-size:11px!important;color:#59665f!important}
+.test-page .legend-box{width:12px!important;height:12px!important;border-radius:4px!important;border:1px solid #d7e2da!important}
+.test-page .legend-box.current{background:#176b3a!important;border-color:#176b3a!important}
+.test-page .legend-box.answered{background:#dff0e4!important;border-color:#8fbd9d!important}
+.test-page .question-numbers{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:9px!important}
+.test-page .question-number{position:relative!important;aspect-ratio:1!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border:2px solid #e0e8e3!important;border-radius:11px!important;background:#f8faf9!important;color:#52615b!important;font-size:16px!important;font-weight:700!important;cursor:pointer!important}
+.test-page .question-number:hover{border-color:#176b3a!important}
+.test-page .question-number.current{background:#176b3a!important;border-color:#176b3a!important;color:#fff!important}
+.test-page .question-number.answered:not(.current){background:#e3f1e7!important;border-color:#91c39e!important;color:#176b3a!important}
+.test-page .question-number small{position:absolute!important;top:2px!important;right:4px!important;font-size:9px!important}
+.test-page .panel-progress{margin-top:20px!important;padding-top:17px!important;border-top:1px solid #e4eae6!important}
+.test-page .panel-progress-text{display:flex!important;justify-content:space-between!important;margin-bottom:8px!important;font-size:13px!important;color:#5b6862!important}
+.test-page .panel-progress-text b{color:#176b3a!important}
+.test-page .panel-progress-line{height:8px!important;background:#e4eae6!important;border-radius:20px!important;overflow:hidden!important}
+.test-page #panelProgressBar{height:100%!important;width:0;background:#176b3a!important;border-radius:20px!important;transition:.3s!important}
+@media(max-width:900px){.test-page .test-layout{grid-template-columns:1fr!important}.test-page .question-panel{position:static!important;order:-1!important}.test-page .question-numbers{grid-template-columns:repeat(10,1fr)!important}}
+@media(max-width:650px){.test-page{padding:10px!important}.test-page .container{width:94%!important;margin:20px auto!important}.test-page .test-header{flex-direction:column!important;align-items:stretch!important}.test-page .progress-box{width:auto!important}.test-page .question-card{flex-direction:column!important;padding:22px!important}.test-page #question{font-size:20px!important}.test-page .question-numbers{grid-template-columns:repeat(5,1fr)!important}.test-page .navigation{flex-wrap:wrap!important}}
+</style>
+
+</head>
+
+<body class="test-page">
+
+<div class="container">
+
+    <!-- ЛОГОТИП -->
+
+    <div class="logo">
+        QAUIPSIZ
+    </div>
+
+    <div class="test-header">
+
+        <div>
+            <h1>Тестирование по охране труда</h1>
+
+            <p class="worker-info">
+                Работник:
+                <b id="workerName"></b>
+            </p>
+        </div>
+
+        <div class="progress-box">
+            <span id="progressText">Вопрос 1 из 10</span>
+
+            <div class="progress-line">
+                <div id="progressBar"></div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ОСНОВНОЙ БЛОК ТЕСТА -->
+
+    <div class="test-layout">
+
+        <!-- ЛЕВАЯ ЧАСТЬ -->
+
+        <main class="test-content">
+
+            <div class="question-label">
+                ВОПРОС
+            </div>
+
+            <div class="question-card">
+
+                <div class="question-number-big" id="bigQuestionNumber">
+                    1
+                </div>
+
+                <div class="question-wrapper">
+
+                    <div id="question"></div>
+
+                    <div id="answers"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- НАВИГАЦИЯ -->
+
+            <div class="navigation">
+
+                <button
+                    id="prevButton"
+                    onclick="previousQuestion()">
+
+                    ← Назад
+
+                </button>
+
+
+                <button
+                    id="nextButton"
+                    onclick="nextQuestion()">
+
+                    Далее →
+
+                </button>
+
+
+                <button
+                    id="finishButton"
+                    onclick="finishTest()">
+
+                    ✓ Завершить тест
+
+                </button>
+
+            </div>
+
+        </main>
+
+
+        <!-- ПРАВАЯ ПАНЕЛЬ -->
+
+        <aside class="question-panel">
+
+            <div class="panel-header">
+
+                <div class="panel-title">
+                    Навигация
+                </div>
+
+                <div class="panel-subtitle">
+                    Выберите вопрос
+                </div>
+
+            </div>
+
+
+            <div class="legend">
+
+                <div class="legend-item">
+
+                    <span class="legend-box current"></span>
+
+                    <span>Текущий</span>
+
+                </div>
+
+
+                <div class="legend-item">
+
+                    <span class="legend-box answered"></span>
+
+                    <span>Отвечен</span>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="questionNumbers"
+                class="question-numbers">
+            </div>
+
+
+            <div class="panel-progress">
+
+                <div class="panel-progress-text">
+
+                    <span>Прогресс</span>
+
+                    <b id="answeredCount">
+                        0 / 10
+                    </b>
+
+                </div>
+
+                <div class="panel-progress-line">
+
+                    <div
+                        id="panelProgressBar">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   ДАННЫЕ ТЕСТА
+========================================= */
+
+let currentQuestion = 0;
+
+let userAnswers = new Array(10).fill(null);
+
+
+const questions = [
+
+    {
+        question: "1. Что необходимо сделать перед началом работы?",
+        answers: [
+            "Сразу начать работу",
+            "Пройти инструктаж по технике безопасности",
+            "Позвонить другу"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "2. Что необходимо использовать для защиты головы?",
+        answers: [
+            "Каску",
+            "Перчатки",
+            "Защитные очки"
+        ],
+        correct: 0
+    },
+
+    {
+        question: "3. Что нужно сделать при обнаружении неисправного оборудования?",
+        answers: [
+            "Продолжить работу",
+            "Сообщить руководителю",
+            "Попробовать отремонтировать самостоятельно"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "4. Можно ли работать без средств индивидуальной защиты?",
+        answers: [
+            "Да",
+            "Нет",
+            "Иногда"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "5. Что нужно сделать при пожаре?",
+        answers: [
+            "Сообщить о пожаре и покинуть опасную зону",
+            "Продолжить работу",
+            "Спрятаться"
+        ],
+        correct: 0
+    },
+
+    {
+        question: "6. Для чего нужны защитные очки?",
+        answers: [
+            "Для красоты",
+            "Для защиты глаз",
+            "Для улучшения зрения"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "7. Что запрещается делать с неисправным оборудованием?",
+        answers: [
+            "Сообщить руководителю",
+            "Использовать его",
+            "Остановить работу"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "8. Что необходимо соблюдать на рабочем месте?",
+        answers: [
+            "Правила охраны труда",
+            "Никаких правил",
+            "Только правила компании"
+        ],
+        correct: 0
+    },
+
+    {
+        question: "9. Что делать при получении травмы на рабочем месте?",
+        answers: [
+            "Скрыть травму",
+            "Сообщить руководителю и обратиться за помощью",
+            "Продолжить работать"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "10. Можно ли находиться на рабочем месте в состоянии алкогольного опьянения?",
+        answers: [
+            "Да",
+            "Нет",
+            "Только после обеда"
+        ],
+        correct: 1
+    }
+
+];
+
+
+/* =========================================
+   ИМЯ РАБОТНИКА
+========================================= */
+
+document.getElementById("workerName").innerText =
+    localStorage.getItem("workerName") || "Не указано";
+
+
+/* =========================================
+   ПОКАЗ ВОПРОСА
+========================================= */
+
+function showQuestion() {
+
+    const question = questions[currentQuestion];
+
+
+    /* Текст вопроса */
+
+    document.getElementById("question").innerText =
+        question.question;
+
+
+    /* Большой номер */
+
+    document.getElementById("bigQuestionNumber").innerText =
+        currentQuestion + 1;
+
+
+    /* Ответы */
+
+    let answersHTML = "";
+
+
+    for (let i = 0; i < question.answers.length; i++) {
+
+        const selected =
+            userAnswers[currentQuestion] === i;
+
+
+        answersHTML += `
+
+            <button
+                class="answer-button ${selected ? "selected" : ""}"
+                onclick="selectAnswer(${i})">
+
+                <span class="answer-letter">
+                    ${String.fromCharCode(65 + i)}
+                </span>
+
+                <span class="answer-text">
+                    ${question.answers[i]}
+                </span>
+
+                <span class="answer-check">
+                    ${selected ? "✓" : ""}
+                </span>
+
+            </button>
+
+        `;
+    }
+
+
+    document.getElementById("answers").innerHTML =
+        answersHTML;
+
+
+    updateNavigation();
+
+    updateQuestionNumbers();
+
+    updateProgress();
+}
+
+
+/* =========================================
+   ВЫБОР ОТВЕТА
+========================================= */
+
+function selectAnswer(answer) {
+
+    userAnswers[currentQuestion] = answer;
+
+    showQuestion();
+}
+
+
+/* =========================================
+   СЛЕДУЮЩИЙ ВОПРОС
+========================================= */
+
+function nextQuestion() {
+
+    if (currentQuestion < questions.length - 1) {
+
+        currentQuestion++;
+
+        showQuestion();
+    }
+}
+
+
+/* =========================================
+   ПРЕДЫДУЩИЙ ВОПРОС
+========================================= */
+
+function previousQuestion() {
+
+    if (currentQuestion > 0) {
+
+        currentQuestion--;
+
+        showQuestion();
+    }
+}
+
+
+/* =========================================
+   ПЕРЕХОД ПО НОМЕРУ
+========================================= */
+
+function goToQuestion(number) {
+
+    currentQuestion = number;
+
+    showQuestion();
+}
+
+
+/* =========================================
+   НАВИГАЦИЯ
+========================================= */
+
+function updateNavigation() {
+
+    const prevButton =
+        document.getElementById("prevButton");
+
+    const nextButton =
+        document.getElementById("nextButton");
+
+    const finishButton =
+        document.getElementById("finishButton");
+
+
+    /* Назад */
+
+    if (currentQuestion === 0) {
+
+        prevButton.style.visibility = "hidden";
+
+    } else {
+
+        prevButton.style.visibility = "visible";
+
+    }
+
+
+    /* Далее / Завершить */
+
+    if (currentQuestion === questions.length - 1) {
+
+        nextButton.style.display = "none";
+
+        finishButton.style.display = "block";
+
+    } else {
+
+        nextButton.style.display = "block";
+
+        finishButton.style.display = "none";
+
+    }
+
+}
+
+
+/* =========================================
+   НОМЕРА ВОПРОСОВ
+========================================= */
+
+function updateQuestionNumbers() {
+
+    const container =
+        document.getElementById("questionNumbers");
+
+
+    let html = "";
+
+
+    for (let i = 0; i < questions.length; i++) {
+
+        let className =
+            "question-number";
+
+
+        /* Текущий */
+
+        if (i === currentQuestion) {
+
+            className += " current";
+
+        }
+
+
+        /* Отвечен */
+
+        if (userAnswers[i] !== null) {
+
+            className += " answered";
+
+        }
+
+
+        html += `
+
+            <button
+                class="${className}"
+                onclick="goToQuestion(${i})">
+
+                <span>
+                    ${i + 1}
+                </span>
+
+                ${
+                    userAnswers[i] !== null
+                    ? '<small>✓</small>'
+                    : ''
+                }
+
+            </button>
+
+        `;
+
+    }
+
+
+    container.innerHTML = html;
+
+}
+
+
+/* =========================================
+   ПРОГРЕСС
+========================================= */
+
+function updateProgress() {
+
+    const total =
+        questions.length;
+
+
+    const answered =
+        userAnswers.filter(
+            answer => answer !== null
+        ).length;
+
+
+    const current =
+        currentQuestion + 1;
+
+
+    const percent =
+        Math.round(
+            (current / total) * 100
+        );
+
+
+    const answeredPercent =
+        Math.round(
+            (answered / total) * 100
+        );
+
+
+    document.getElementById("progressText").innerText =
+        `Вопрос ${current} из ${total}`;
+
+
+    document.getElementById("progressBar").style.width =
+        percent + "%";
+
+
+    document.getElementById("answeredCount").innerText =
+        `${answered} / ${total}`;
+
+
+    document.getElementById("panelProgressBar").style.width =
+        answeredPercent + "%";
+
+}
+
+
+/* =========================================
+   ЗАВЕРШЕНИЕ ТЕСТА
+========================================= */
+
+function finishTest() {
+
+
+    const unanswered =
+        userAnswers.filter(
+            answer => answer === null
+        ).length;
+
+
+    if (unanswered > 0) {
+
+        alert(
+            "Вы ответили не на все вопросы.\n\n" +
+            "Осталось без ответа: " +
+            unanswered
+        );
+
+        return;
+    }
+
+
+    /* Подсчёт результата */
+
+    let score = 0;
+
+    let answersText = "";
+
+
+    for (
+        let i = 0;
+        i < questions.length;
+        i++
+    ) {
+
+        const userAnswer =
+            userAnswers[i];
+
+
+        const correctAnswer =
+            questions[i].correct;
+
+
+        const isCorrect =
+            userAnswer === correctAnswer;
+
+
+        if (isCorrect) {
+
+            score++;
+
+        }
+
+
+        answersText +=
+
+            `${i + 1}. ` +
+            `Выбранный ответ: ` +
+            `${questions[i].answers[userAnswer]}\n` +
+
+            `Правильный ответ: ` +
+            `${questions[i].answers[correctAnswer]}\n` +
+
+            `Результат: ` +
+            `${isCorrect ? "Правильно" : "Неправильно"}\n\n`;
+
+    }
+
+
+    const total =
+        questions.length;
+
+
+    const percent =
+        Math.round(
+            (score / total) * 100
+        );
+
+
+    const workerName =
+        localStorage.getItem("workerName") ||
+        "Не указано";
+
+
+     /* Сохраняем результат */
+
+    localStorage.setItem(
+        "score",
+        score
+    );
+
+
+    localStorage.setItem(
+        "total",
+        total
+    );
+/* Сохраняем ошибки для страницы результата */
+
+const reviewData = [];
+
+for (let i = 0; i < questions.length; i++) {
+
+    const userAnswer = userAnswers[i];
+    const correctAnswer = questions[i].correct;
+
+    if (userAnswer !== correctAnswer) {
+
+        reviewData.push({
+            number: i + 1,
+            question: questions[i].question,
+            user: questions[i].answers[userAnswer] || "Нет ответа",
+            correct: questions[i].answers[correctAnswer]
+        });
+
+    }
+
+}
+
+localStorage.setItem(
+    "reviewData",
+    JSON.stringify(reviewData)
+);
+    /* EmailJS */
+
+    const templateParams = {
+                worker_name: workerName,
+
+        score: score,
+
+        total: total,
+
+        percent: percent,
+
+        answers: answersText
+
+    };
+
+
+    const finishButton =
+        document.getElementById("finishButton");
+
+
+    finishButton.disabled = true;
+
+    finishButton.innerText =
+        "Отправка результата...";
+
+
+     emailjs.send(
+        "ersik",
+        "template_ly0bu5m",
+        templateParams
+    )
+
+
+    .then(function(response) {
+
+        console.log(
+            "Письмо отправлено:",
+            response
+        );
+
+
+        alert(
+            "Тест завершён!\n\n" +
+            "Результат: " +
+            score +
+            " из " +
+            total +
+            "\n" +
+            "Процент: " +
+            percent +
+            "%\n\n" +
+            "Результат отправлен на почту."
+        );
+
+
+        window.location.href =
+            "result.html";
+
+    })
+
+
+    .catch(function(error) {
+
+        console.error(
+            "Ошибка EmailJS:",
+            error
+        );
+
+
+        finishButton.disabled = false;
+
+        finishButton.innerText =
+            "✓ Завершить тест";
+
+
+        alert(
+            "Не удалось отправить результат.\n\n" +
+            "Проверьте подключение к интернету " +
+            "и настройки EmailJS."
+        );  
+    
+    });
+
+}    
+
+
+
+/* =========================================
+   ЗАПУСК
+========================================= */
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
+

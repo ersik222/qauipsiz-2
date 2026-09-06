@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QAUIPSIZ — Результат</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:linear-gradient(135deg,#16b34f,#0d7c36);
+
+}
+
+.result-container{
+
+    width:100%;
+    max-width:620px;
+
+}
+
+.result-logo{
+
+    color:white;
+    font-size:34px;
+    font-weight:800;
+
+    letter-spacing:2px;
+
+    margin-bottom:18px;
+
+}
+
+.result-card{
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:35px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+
+}
+
+.result-icon{
+
+    width:90px;
+    height:90px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:#e8f7ed;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:42px;
+
+    color:#16b34f;
+
+    margin-bottom:18px;
+
+}
+
+h1{
+
+    text-align:center;
+
+    color:#203a43;
+
+    margin-bottom:10px;
+
+    font-size:36px;
+
+}
+
+.result-subtitle{
+
+    text-align:center;
+
+    color:#64748b;
+
+    margin-bottom:25px;
+
+    font-size:17px;
+
+}
+
+.result-worker{
+
+    background:#f5f7fa;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    color:#203a43;
+
+    margin-bottom:25px;
+
+}
+
+.result-stats{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+    margin-bottom:25px;
+
+}
+
+.result-stat{
+
+    background:#f8fafc;
+
+    border:1px solid #e2e8f0;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    text-align:center;
+
+}
+
+.result-stat-number{
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    color:#16b34f;
+
+    margin-bottom:8px;
+
+}
+
+.result-stat-label{
+
+    color:#64748b;
+
+    font-size:14px;
+
+}
+
+#status{
+
+    text-align:center;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    margin-bottom:25px;
+
+    background:#e8f7ed;
+
+    color:#0d7c36;
+
+    font-size:22px;
+
+}
+
+.review-button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#203a43;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.review-button:hover{
+
+    background:#1a2f37;
+
+    transform:translateY(-2px);
+
+}
+
+.error-panel{
+
+    display:none;
+
+    margin-top:22px;
+
+    background:#f8fafc;
+
+    border-radius:18px;
+
+    padding:22px;
+
+    animation:fade .25s;
+
+}
+
+.error-panel-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+.error-panel-header h3{
+
+    color:#203a43;
+
+}
+
+.error-close{
+
+    width:36px;
+    height:36px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#203a43;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+.error-item{
+
+    background:white;
+
+    border-left:5px solid #ef4444;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    margin-bottom:14px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+
+}
+
+.error-number{
+
+    width:34px;
+    height:34px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#ef4444;
+
+    color:white;
+
+    font-weight:bold;
+
+    margin-bottom:10px;
+
+}
+
+.error-question{
+
+    font-weight:bold;
+
+    color:#203a43;
+
+    margin-bottom:10px;
+
+}
+
+.error-your{
+
+    background:#ffe5e5;
+
+    color:#b91c1c;
+
+    padding:10px;
+
+    border-radius:10px;
+
+    margin-bottom:8px;
+
+}
+
+.error-correct{
+
+    background:#e7f7eb;
+
+    color:#0d7c36;
+
+    padding:10px;
+
+    border-radius:10px;
+
+}
+
+.error-success{
+
+    text-align:center;
+
+    background:#e8f7ed;
+
+    color:#0d7c36;
+
+    padding:25px;
+
+    border-radius:14px;
+
+    font-weight:bold;
+
+    font-size:18px;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+@media(max-width:600px){
+
+.result-card{
+
+padding:24px;
+
+}
+
+h1{
+
+font-size:30px;
+
+}
+
+.result-stat-number{
+
+font-size:28px;
+
+}
+
+}
+
+
+.signature-box{margin-top:25px;padding-top:20px;border-top:1px solid #e5e7eb}
+.signature-box h3{text-align:center;color:#203a43;margin-bottom:10px}
+#signatureCanvas{width:100%;height:220px;border:2px solid #176b3a;border-radius:12px;background:#fff;touch-action:none}
+.signature-buttons{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+.signature-buttons button{flex:1;padding:14px;border:none;border-radius:10px;font-weight:bold;color:#fff;cursor:pointer}
+.clear-sign{background:#2c5364}.send-sign{background:#16b34f}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init({publicKey:"IixEY6I-DoIyxQoI8"});</script>
+</head>
+
+<body>
+
+<div class="result-container">
+
+<div class="result-logo">
+QAUIPSIZ
+</div>
+
+<div class="result-card">
+
+<div class="result-icon">
+✓
+</div>
+
+<h1>Тест завершён</h1>
+
+<div class="result-subtitle">
+Результаты вашего тестирования
+</div>
+
+<div class="result-worker">
+Работник: <b id="workerName"></b>
+</div>
+
+<div class="result-stats">
+
+<div class="result-stat">
+
+<div class="result-stat-number" id="score">
+0
+</div>
+
+<div class="result-stat-label">
+Правильных ответов
+</div>
+
+</div>
+
+<div class="result-stat">
+
+<div class="result-stat-number" id="percent">
+0%
+</div>
+
+<div class="result-stat-label">
+Результат
+</div>
+
+</div>
+
+</div>
+
+<h2 id="status"></h2>
+
+<button class="review-button" onclick="toggleErrors()">
+🔍 Посмотреть ошибки
+</button>
+
+
+<div class="signature-box">
+<h3>Подпись работника</h3>
+<p>Поставьте подпись перед отправкой результата.</p>
+<canvas id="signatureCanvas" width="560" height="220"></canvas>
+<div class="signature-buttons">
+<button class="clear-sign" onclick="clearSignature()">Очистить</button>
+<button class="send-sign" onclick="sendSignature()">Подписать и отправить</button>
+</div>
+</div>
+
+<div id="errorPanel" class="error-panel">
+
+<div class="error-panel-header">
+
+<div>
+
+<h3>Разбор ошибок</h3>
+
+<p id="errorSummary"></p>
+
+</div>
+
+<button class="error-close" onclick="toggleErrors()">
+✕
+</button>
+
+</div>
+
+<div id="errorList"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const name=localStorage.getItem("workerName")||"Не указано";
+const score=Number(localStorage.getItem("score"))||0;
+const total=Number(localStorage.getItem("total"))||0;
+const percent=total>0?Math.round(score/total*100):0;
+
+document.getElementById("workerName").innerText=name;
+document.getElementById("score").innerText=`${score}/${total}`;
+document.getElementById("percent").innerText=`${percent}%`;
+
+const status=document.getElementById("status");
+
+if(percent>=80){
+
+status.innerText="✅ Тест пройден";
+
+status.style.background="#e8f7ed";
+status.style.color="#0d7c36";
+
+}else{
+
+status.innerText="❌ Тест не пройден";
+
+status.style.background="#ffe5e5";
+status.style.color="#b91c1c";
+
+}
+
+function toggleErrors(){
+
+const panel=document.getElementById("errorPanel");
+
+if(panel.style.display==="block"){
+
+panel.style.display="none";
+
+return;
+
+}
+
+const data=JSON.parse(localStorage.getItem("reviewData")||"[]");
+
+document.getElementById("errorSummary").innerText=`Ошибок: ${data.length} из ${total}`;
+
+const list=document.getElementById("errorList");
+
+if(data.length===0){
+
+list.innerHTML=`<div class="error-success">🎉 Ошибок нет!</div>`;
+
+}else{
+
+list.innerHTML=data.map(item=>`
+
+<div class="error-item">
+
+<div class="error-number">${item.number}</div>
+
+<div class="error-question">${item.question}</div>
+
+<div class="error-your">❌ Ваш ответ: ${item.user}</div>
+
+<div class="error-correct">✅ Правильный ответ: ${item.correct}</div>
+
+</div>
+
+`).join("");
+
+}
+
+panel.style.display="block";
+
+}
+
+
+const canvas=document.getElementById("signatureCanvas");
+const ctx=canvas.getContext("2d");
+ctx.lineWidth=2;ctx.lineCap="round";let drawing=false;
+function gp(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX||e.touches[0].clientX)-r.left,y:(e.clientY||e.touches[0].clientY)-r.top};}
+function st(e){drawing=true;const p=gp(e);ctx.beginPath();ctx.moveTo(p.x,p.y);}
+function mv(e){if(!drawing)return;e.preventDefault();const p=gp(e);ctx.lineTo(p.x,p.y);ctx.stroke();}
+function en(){drawing=false;}
+canvas.addEventListener("mousedown",st);canvas.addEventListener("mousemove",mv);window.addEventListener("mouseup",en);
+canvas.addEventListener("touchstart",st);canvas.addEventListener("touchmove",mv,{passive:false});canvas.addEventListener("touchend",en);
+function clearSignature(){ctx.clearRect(0,0,canvas.width,canvas.height);}
+function sendSignature(){
+const reviewData=JSON.parse(localStorage.getItem("reviewData")||"[]");
+let wrong="Ошибок нет.";
+if(reviewData.length){wrong=reviewData.map(i=>`Вопрос ${i.number}\n${i.question}\n❌ ${i.user}\n✅ ${i.correct}`).join("\n\n");}
+const params={worker_name:name,score:score,total:total,percent:percent,answers:wrong,signature:canvas.toDataURL("image/png")};
+emailjs.send("ersik","template_ly0bu5m",params).then(()=>alert("Подпись отправлена!")).catch(e=>{console.error(e);alert("Ошибка отправки.");});
+}
+</script>
+
+</body>
+</html>
