@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142f36"><title>QAUIPSIZ — Результат</title><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script><script defer src="mail-config.js"></script><script defer src="result.js"></script></head>
+<body data-page="result" data-title="resultTitle"><header data-header></header>
+<main class="page">
+<section id="noResult" class="panel empty-state" hidden><h2 data-t="noResult"></h2><a class="btn btn-primary" href="index.html" data-t="continueHome"></a></section>
+<div id="resultView" hidden>
+<a class="crumb" href="index.html">← <span data-t="home"></span></a>
+<div class="page-heading"><div><h1 data-t="resultTitle"></h1><p data-t="resultDesc"></p></div></div>
+<div class="result-layout">
+<section class="panel result-summary">
+<div class="result-score-row"><div class="score-ring" id="scoreRing"><div id="percent">0%</div></div><div class="score-text"><span class="status-pill" id="passStatus"></span><strong id="score"></strong><p class="small muted" data-t="score"></p><p class="small muted" data-t="passThreshold"></p></div></div>
+<div class="employee-data">
+<div class="datum"><span data-t="employee"></span><strong id="workerName"></strong></div>
+<div class="datum"><span data-t="department"></span><strong id="department"></strong></div>
+<div class="datum"><span data-t="position"></span><strong id="position"></strong></div>
+<div class="datum"><span data-t="date"></span><strong id="date"></strong></div>
+<div class="datum"><span data-t="lang"></span><strong id="testLang"></strong></div>
+</div>
+<div class="summary-actions"><button type="button" class="btn btn-secondary" id="toggleReview" aria-expanded="false"><span data-t="review"></span> ↓</button><button type="button" class="btn btn-secondary" id="downloadReport"><span data-t="download"></span> ↓</button><button type="button" class="btn btn-text" id="newTest" data-t="newTest"></button></div>
+</section>
+<section class="panel signature-panel">
+<h2 data-t="signature"></h2><p class="muted small" data-t="signatureDesc"></p>
+<div class="signature-surface"><canvas id="signatureCanvas" width="720" height="240" data-aria="signature"></canvas><span id="signHint" class="signature-hint" data-t="signHere"></span></div>
+<div class="signature-actions"><button type="button" class="btn btn-secondary" id="clearSignature" data-t="clear"></button><button type="button" class="btn btn-primary" id="sendReport" data-t="send"></button></div>
+<p class="small muted" data-t="sendNotice"></p><div id="sendMessage" class="notice" aria-live="polite" hidden></div>
+</section>
+</div>
+<section class="panel" id="reviewPanel" hidden style="margin-top:18px">
+<div class="review-heading"><h2 data-t="reviewTitle"></h2><button type="button" class="btn btn-secondary small-btn" id="closeReview" data-t="close"></button></div>
+<div class="review-list" id="reviewList"></div>
+</section>
+</div>
+</main><footer data-footer></footer></body></html>
